@@ -7,6 +7,7 @@ Mỗi lượt gửi yêu cầu cho agent (phần A, B, C) ghi một dòng; cột
 | 1 | A | `80d9f59` | Hỏi trước (Manual) | `src/filters.js` | tests 14, pass 7, fail 7 | Giữ | Diff chỉ thêm thân hàm `filterByStatus` trong `src/filters.js`; 3 test phần A qua; thử `' Done '` ra T3, `' ACTIVE '` coi chuỗi/giá trị `done` khác true là đang làm, status null trả mảng mới |
 | 2 | B | `bb94213` | Hỏi trước (Manual) | `src/report.js` | tests 14, pass 9, fail 5 | Giữ | Diff chỉ thêm thân hàm `countOverdueByAssignee` trong `src/report.js`; 2 test phần B qua; thử ngày đúng hôm nay không quá hạn, assignee rỗng thành 'Chưa giao', `new Date('bad')` ném `Thời điểm không hợp lệ` |
 | 3 | C | `7f2f1cc` | Hỏi trước (Manual) | `src/tasks.js` | tests 14, pass 12, fail 2 | Giữ | Diff chỉ thêm thân hàm `renameTask` trong `src/tasks.js`; 3 test phần C qua; thử tiêu đề 60 ký tự và 61 ký tự, chuỗi rỗng, mã T9, danh sách gốc và trường khác giữ nguyên |
+| - | D | `8f938e1` | Không dùng agent | `src/tabs.js` | tests 14, pass 14, fail 0 | Giữ | Tự viết trong `src/tabs.js`; 2 test phần D qua và toàn bộ 14 test qua; thử `' ACTIVE '` chọn Đang làm, giá trị khác chọn Tất cả, dữ liệu `done:'false'` không tính đã xong |
 
 ## Yêu cầu đã gửi
 
