@@ -6,6 +6,7 @@ Mỗi lượt gửi yêu cầu cho agent (phần A, B, C) ghi một dòng; cột
 |---|---|---|---|---|---|---|---|
 | 1 | A | `80d9f59` | Hỏi trước (Manual) | `src/filters.js` | tests 14, pass 7, fail 7 | Giữ | Diff chỉ thêm thân hàm `filterByStatus` trong `src/filters.js`; 3 test phần A qua; thử `' Done '` ra T3, `' ACTIVE '` coi chuỗi/giá trị `done` khác true là đang làm, status null trả mảng mới |
 | 2 | B | `bb94213` | Hỏi trước (Manual) | `src/report.js` | tests 14, pass 9, fail 5 | Giữ | Diff chỉ thêm thân hàm `countOverdueByAssignee` trong `src/report.js`; 2 test phần B qua; thử ngày đúng hôm nay không quá hạn, assignee rỗng thành 'Chưa giao', `new Date('bad')` ném `Thời điểm không hợp lệ` |
+| 3 | C | `7f2f1cc` | Hỏi trước (Manual) | `src/tasks.js` | tests 14, pass 12, fail 2 | Giữ | Diff chỉ thêm thân hàm `renameTask` trong `src/tasks.js`; 3 test phần C qua; thử tiêu đề 60 ký tự và 61 ký tự, chuỗi rỗng, mã T9, danh sách gốc và trường khác giữ nguyên |
 
 ## Yêu cầu đã gửi
 
@@ -16,3 +17,6 @@ Trong thư mục todo-sprint, thực hiện đúng quy tắc Phần A và chỉ 
 
 ### Lượt 2
 Trong thư mục todo-sprint, thực hiện đúng quy tắc Phần B và chỉ sửa tệp src/report.js. Hàm countOverdueByAssignee(tasks, now) trả đối tượng đếm việc quá hạn theo người phụ trách tại thời điểm now; đã xong chỉ đúng khi done === true. Việc quá hạn là chưa xong, có due dạng YYYY-MM-DD và due trước ngày địa phương của now; việc có hạn đúng hôm nay không tính. due null, chuỗi rỗng hoặc thiếu không tính. assignee bỏ khoảng trắng hai đầu, rỗng hoặc thiếu thì dùng 'Chưa giao'. now không phải Date hợp lệ thì ném Error với đúng thông báo 'Thời điểm không hợp lệ'. Không đổi danh sách hoặc việc truyền vào. Chỉ thay src/report.js, không sửa test hay tệp khác, không cài package, rồi chạy git diff và npm test nhưng không commit.
+
+### Lượt 3
+Trong thư mục todo-sprint, thực hiện đúng quy tắc Phần C và chỉ sửa tệp src/tasks.js. Hàm renameTask(list, id, newTitle) trả danh sách mới; chỉ việc có mã id có title là newTitle đã bỏ khoảng trắng hai đầu, các trường khác và các việc khác giữ nguyên. Nếu newTitle không phải chuỗi hoặc rỗng sau trim thì ném Error với đúng thông báo 'Tiêu đề phải là chuỗi khác rỗng'. Nếu dài hơn 60 ký tự sau trim thì ném 'Tiêu đề tối đa 60 ký tự'. Nếu không có việc mã id thì ném 'Không có việc ' cộng mã id, ví dụ 'Không có việc T9'. Danh sách gốc không đổi. Chỉ thay src/tasks.js, không sửa test hay tệp khác, không cài package, rồi chạy git diff và npm test nhưng không commit.
